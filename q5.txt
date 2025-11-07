@@ -1,0 +1,39 @@
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.*;
+class Main {
+    public static void main(String args[] ) throws Exception {
+     //BufferedReader
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(br.readLine().trim());  // Reading number of test cases
+        
+        for(int tc = 0; tc < t; tc++) {
+            String[] nk = br.readLine().trim().split("\\s+");
+            int n = Integer.parseInt(nk[0]);  // Number of integers
+            int k = Integer.parseInt(nk[1]);  // Target sum
+            
+            String[] elements = br.readLine().trim().split("\\s+");
+            HashSet<Integer> set = new HashSet<>();
+            boolean found = false;
+            
+            for(int i = 0; i < n; i++) {
+                int num = Integer.parseInt(elements[i]);
+                int complement = k - num;
+                
+                if(set.contains(complement)) {
+                    found = true;
+                    break;
+                }
+                set.add(num);
+            }
+            
+            if(found) {
+                System.out.println("1");
+            } else {
+                System.out.println("-1");
+            }
+        }
+    }
+}
+

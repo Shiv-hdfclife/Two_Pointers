@@ -1,0 +1,46 @@
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.*;
+class Main {
+    public static void main(String args[] ) throws Exception {
+         //BufferedReader
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(br.readLine().trim());  // Reading number of test cases
+        
+        for(int tc = 0; tc < t; tc++) {
+            int n = Integer.parseInt(br.readLine().trim());  // Number of elements
+            
+            String[] elements = br.readLine().trim().split("\\s+");
+            int[] arr = new int[n];
+            
+            for(int i = 0; i < n; i++) {
+                arr[i] = Integer.parseInt(elements[i]);
+            }
+            
+            int k = Integer.parseInt(br.readLine().trim());  // Target value K
+            
+            // Sort the array to use two-pointer technique
+            Arrays.sort(arr);
+            
+            int maxSum = -1;
+            int left = 0;
+            int right = n - 1;
+            
+            // Two-pointer technique
+            while(left < right) {
+                int sum = arr[left] + arr[right];
+                
+                if(sum < k) {
+                    maxSum = Math.max(maxSum, sum);
+                    left++;  // Try to get a larger sum
+                } else {
+                    right--;  // Sum is >= K, need smaller sum
+                }
+            }
+            
+            System.out.println(maxSum);
+        }
+    }
+}
+

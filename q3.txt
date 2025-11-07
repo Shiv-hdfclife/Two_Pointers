@@ -1,0 +1,49 @@
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.*;
+class Main {
+    public static void main(String args[] ) throws Exception {
+//BufferedReader
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int t = Integer.parseInt(br.readLine().trim());  // Reading number of test cases
+        
+        for(int tc = 0; tc < t; tc++) {
+            String[] nk = br.readLine().trim().split("\\s+");
+            int n = Integer.parseInt(nk[0]);  // Number of jerseys
+            int k = Integer.parseInt(nk[1]);  // Required sum
+            
+            String[] elements = br.readLine().trim().split("\\s+");
+            int[] jerseys = new int[n];
+            
+            for(int i = 0; i < n; i++) {
+                jerseys[i] = Integer.parseInt(elements[i]);
+            }
+            
+            // Two-pointer technique
+            int left = 0;
+            int right = n - 1;
+            boolean found = false;
+            
+            while(left < right) {
+                int sum = jerseys[left] + jerseys[right];
+                
+                if(sum == k) {
+                    found = true;
+                    break;
+                } else if(sum < k) {
+                    left++;  // Need larger sum, move left pointer forward
+                } else {
+                    right--;  // Need smaller sum, move right pointer backward
+                }
+            }
+            
+            if(found) {
+                System. out.println("Yes");
+            } else {
+                System.out.println("No");
+            }
+        }
+    }
+}
+

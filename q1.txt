@@ -1,0 +1,29 @@
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.*;
+class Main {
+    public static void main(String args[] ) throws Exception {
+          //BufferedReader
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int n = Integer.parseInt(br.readLine().trim());  // Reading size of array
+        String[] elements = br.readLine().trim().split("\\s+");  // Reading array elements
+        
+        int[] arr = new int[n];
+        for(int i = 0; i < n; i++) {
+            arr[i] = Integer.parseInt(elements[i]);
+        }
+        
+        // Calculate pair sums
+        int pairs = n / 2;  // Number of pairs
+        for(int i = 0; i < pairs; i++) {
+            int sum = arr[i] + arr[n - 1 - i];  // First element from start + last element from end
+            System.out.print(sum);
+            if(i < pairs - 1) {
+                System.out.print(" ");
+            }
+        }
+        System.out.println();
+    }
+}
+
